@@ -18,18 +18,77 @@
 
 ## 시작하기
 
+처음 저장소를 받은 경우 아래 순서대로 따라 하면 개발 서버까지 띄울 수 있습니다.
+
+### 0. 준비물
+
+| 도구    | 버전       | 확인 명령       |
+| ------- | ---------- | --------------- |
+| Git     | 아무 버전  | `git --version` |
+| Node.js | 20.9 이상  | `node -v`       |
+| Bun     | 1.3.6 이상 | `bun -v`        |
+
+Next.js가 Node.js 위에서 돌아가므로 Bun과 함께 Node.js도 설치되어 있어야 합니다.
+
+Bun이 없다면 설치합니다. 설치 후에는 터미널을 새로 열어야 `bun` 명령이 잡힙니다.
+
+```powershell
+# Windows (PowerShell)
+powershell -c "irm bun.sh/install.ps1 | iex"
+```
+
+```bash
+# macOS / Linux
+curl -fsSL https://bun.sh/install | bash
+```
+
+### 1. 저장소 받기
+
+```bash
+git clone https://github.com/minjooku/todo-tutorial.git
+cd todo-tutorial
+```
+
+### 2. 의존성 설치
+
 ```bash
 bun install
+```
+
+`node_modules` 폴더가 생기면 성공입니다.
+
+### 3. 개발 서버 실행
+
+```bash
 bun dev
 ```
 
-개발 서버는 기본적으로 [http://localhost:3000](http://localhost:3000) 에서 열립니다.
+터미널에 `✓ Ready` 가 보이면 `- Local:` 줄에 나온 주소(보통 [http://localhost:3000](http://localhost:3000))를 브라우저에서 엽니다. "오늘의 할 일" 화면이 보이면 성공입니다. 서버는 터미널에서 `Ctrl+C` 로 멈춥니다.
 
-자주 쓰는 스크립트:
+3000번 포트를 이미 다른 프로그램이 쓰고 있으면 `Port 3000 is in use ... using available port 3001 instead.` 처럼 비어 있는 다른 포트로 자동으로 열립니다. 이때는 `- Local:` 줄의 주소로 접속하세요. 포트를 직접 정하고 싶다면 `-p` 를 붙입니다(지정한 포트가 사용 중이면 `EADDRINUSE` 오류로 멈추니 다른 번호를 고르세요).
 
 ```bash
+bun dev -p 3005
+```
+
+### 4. (선택) 잘 설치됐는지 확인
+
+```bash
+bun run test       # 테스트 (Vitest)
+bun run lint       # ESLint
+bun run typecheck  # 타입 검사 (tsc --noEmit)
+```
+
+세 명령 모두 오류 없이 끝나면 준비가 끝난 것입니다.
+
+### 자주 쓰는 스크립트
+
+```bash
+bun dev            # 개발 서버 (http://localhost:3000)
 bun run build      # 프로덕션 빌드
-bun run start      # 빌드 결과 실행
+bun run start      # 빌드 결과 실행 (build 먼저 실행)
+bun run test       # 테스트 한 번 실행
+bun run test:watch # 파일이 바뀔 때마다 테스트 다시 실행
 bun run lint       # ESLint
 bun run typecheck  # tsc --noEmit
 bun run format     # Prettier 포맷팅
@@ -56,5 +115,5 @@ bunx --bun shadcn@latest add button
 ## 컴포넌트 사용
 
 ```tsx
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button"
 ```
